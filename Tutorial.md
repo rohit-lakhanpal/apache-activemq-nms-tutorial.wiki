@@ -62,5 +62,40 @@ Navigate to the solution/Tutorial folder within your repo & open the **Tutorial.
 * You should now be able to start the project & verify that the 2 chat windows open up
 ![App](https://raw.githubusercontent.com/rohit-lakhanpal/apache-activemq-nms-tutorial/master/images/tutorial/4c_chat-window.png)
 
+## Add Apache.NMS.ActiveMQ as a dependency
+* Add Apache.NMS.ActiveMQ dependency to **Tutorial.Chat.Ui**
+  * Right click the "Tutorial.Chat.Ui" solution & select "Manage Nu-Get Packages ..."
+  * On the package manager ui click browse & search for "Apache.NMS"
+  * Install the "Apache.NMS.ActiveMQ" package to the project
+    ![Install Apache.NMS nuget package](https://raw.githubusercontent.com/rohit-lakhanpal/apache-activemq-nms-tutorial/master/images/tutorial/5_install-apache-nms.png)
+* Add Apache.NMS.ActiveMQ dependency to **Tutorial.Profanity.Svc**
+  * Follow the steps above & add the dependency for this project too.
+
+## Connecting to ActiveMQ
+To communicate with ActiveMQ you will need:
+* Active Mq URI: Mine is "activemq:tcp://localhost:61616". To find your's you will need to look up your active mq startup logs & search for "**Listening for connections at: tcp:**". This line will give you your port number. But the default is 61616.
+* Active Mq Credentials which can be found within your activemq conf directory in the **users.properties** file. The default is:
+  * User Name: admin
+  * Password: admin
+
+Once you have the details above, you can start by defining params for:
+* Uri
+* Username
+* Password
+
+Using the Apache.NMS.ActiveMQ package, you need to:
+1. Setup an "NMSConnectionFactory" using the URI
+2. Then create a connection using the CreateConnection method on the factory & supply the username & password
+3. You then need to start your session.
 
 
+` 
+// Initialise all the comms
+const string userName = "admin";
+const string password = "admin";
+const string uri = "activemq:tcp://localhost:61616";
+var connecturi = new Uri(uri);
+var factory = new NMSConnectionFactory(connecturi);
+var connection = factory.CreateConnection(userName, password);
+connection.Start();
+`
