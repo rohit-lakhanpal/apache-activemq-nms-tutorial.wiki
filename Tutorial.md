@@ -41,9 +41,21 @@ To help expedite your learning, I have written base code which contains the foll
 - The FilterService has a static method to be able to Filter
 
 You will use this base code & then follow the steps listed below to complete your tutorial & learn how to use the Apache.NMS library.
+
 ## Clone the existing codebase
 The existing codebase should be cloned to the **v0.1** tag like so:
 > git clone --branch v0.1 https://github.com/rohit-lakhanpal/apache-activemq-nms-tutorial.git
 > ![Clone Repo](https://raw.githubusercontent.com/rohit-lakhanpal/apache-activemq-nms-tutorial/master/images/tutorial/1_clone-repo.PNG)
 > The repository contains the following folder structure.
 > ![Folder Structure](https://raw.githubusercontent.com/rohit-lakhanpal/apache-activemq-nms-tutorial/master/images/tutorial/2_solution-folder-structure.PNG)
+
+## Open the Tutorial solution
+Navigate to the solution/Tutorial folder within your repo & open the **Tutorial.sln** with >= Visual Studio 2015.
+> ![Open Solution](https://raw.githubusercontent.com/rohit-lakhanpal/apache-activemq-nms-tutorial/master/images/tutorial/3_open-sln.PNG)
+
+## Set Multiple Startup Projects
+* Right Click the solution & click Properties
+* Then select the "Multiple startup projects" radio button
+* Then set the action to "Start" for the Tutorial.Chat.Ui & Tutorial.ProfanityFilter.Svc projects.
+> ![Go To Properties](https://raw.githubusercontent.com/rohit-lakhanpal/apache-activemq-nms-tutorial/master/images/tutorial/4a_right-click-sln.png)
+> ![Set Project Startup](https://raw.githubusercontent.com/rohit-lakhanpal/apache-activemq-nms-tutorial/master/images/tutorial/4b_set-multiple-startup.png)
