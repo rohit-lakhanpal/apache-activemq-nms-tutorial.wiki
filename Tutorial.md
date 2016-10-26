@@ -84,9 +84,9 @@ Once you have the details above, you can start by defining params for:
 * Password
 
 Using the Apache.NMS.ActiveMQ package, you need to:
-1. Setup an "NMSConnectionFactory" using the URI
-2. Then create a connection using the CreateConnection method on the factory & supply the username & password
-3. You then need to start your session.
+* Setup an "NMSConnectionFactory" using the URI
+* Then create a connection using the CreateConnection method on the factory & supply the username & password
+* You then need to start your session.
 
 ```cs
     // Initialise all the comms
