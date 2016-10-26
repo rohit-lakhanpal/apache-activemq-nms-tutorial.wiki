@@ -57,5 +57,5 @@ Navigate to the solution/Tutorial folder within your repo & open the **Tutorial.
 * Right Click the solution & click Properties
 * Then select the "Multiple startup projects" radio button
 * Then set the action to "Start" for the Tutorial.Chat.Ui & Tutorial.ProfanityFilter.Svc projects.
-> ![Go To Properties](https://raw.githubusercontent.com/rohit-lakhanpal/apache-activemq-nms-tutorial/master/images/tutorial/4a_right-click-sln.png)
-> ![Set Project Startup](https://raw.githubusercontent.com/rohit-lakhanpal/apache-activemq-nms-tutorial/master/images/tutorial/4b_set-multiple-startup.png)
+  ![Go To Properties](https://raw.githubusercontent.com/rohit-lakhanpal/apache-activemq-nms-tutorial/master/images/tutorial/4a_right-click-sln.png)
+  ![Set Project Startup](https://raw.githubusercontent.com/rohit-lakhanpal/apache-activemq-nms-tutorial/master/images/tutorial/4b_set-multiple-startup.png)
