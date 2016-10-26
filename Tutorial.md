@@ -88,14 +88,13 @@ Using the Apache.NMS.ActiveMQ package, you need to:
 2. Then create a connection using the CreateConnection method on the factory & supply the username & password
 3. You then need to start your session.
 
-
-` 
-// Initialise all the comms
-const string userName = "admin";
-const string password = "admin";
-const string uri = "activemq:tcp://localhost:61616";
-var connecturi = new Uri(uri);
-var factory = new NMSConnectionFactory(connecturi);
-var connection = factory.CreateConnection(userName, password);
-connection.Start();
-`
+```cs
+    // Initialise all the comms
+    const string userName = "admin";
+    const string password = "admin";
+    const string uri = "activemq:tcp://localhost:61616";
+    var connecturi = new Uri(uri);
+    var factory = new NMSConnectionFactory(connecturi);
+    var connection = factory.CreateConnection(userName, password);
+    connection.Start();
+```
