@@ -45,4 +45,5 @@ You will use this base code & then follow the steps listed below to complete you
 The existing codebase should be cloned to the **v0.1** tag like so:
 > git clone --branch v0.1 https://github.com/rohit-lakhanpal/apache-activemq-nms-tutorial.git
 > ![Clone Repo](https://raw.githubusercontent.com/rohit-lakhanpal/apache-activemq-nms-tutorial/master/images/tutorial/1_clone-repo.PNG)
-
+> The repository contains the following folder structure.
+> ![Folder Structure](https://raw.githubusercontent.com/rohit-lakhanpal/apache-activemq-nms-tutorial/master/images/tutorial/2_solution-folder-structure.PNG)
