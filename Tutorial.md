@@ -88,6 +88,14 @@ Using the Apache.NMS.ActiveMQ package, you need to:
 * Then create a connection using the CreateConnection method on the factory & supply the username & password
 * You then need to start your session.
 
+You will need the following namespaces:
+```cs
+using Apache.NMS;
+using Apache.NMS.Util;
+```
+
+Then initialise your comms like so:
+
 ```cs
     // Initialise all the comms
     const string userName = "admin";
@@ -97,4 +105,41 @@ Using the Apache.NMS.ActiveMQ package, you need to:
     var factory = new NMSConnectionFactory(connecturi);
     var connection = factory.CreateConnection(userName, password);
     connection.Start();
+```
+
+## Connect to a Queue or a Topic
+To connect to a Queue or a Topic you need to setup a destination (IDestination). In the code below we are setting up a Queue called **App.Message.Processing.Queue** and a Topic called **App.Message.Chat.Topic**.
+
+```cs
+    string Topic = "topic://App.Message.Chat.Topic";
+    string Queue = "queue://App.Message.Processing.Queue";
+    // Using the connection started earlier, created a session.
+    ISession _session = connection.CreateSession();
+    
+    // Create queue & topic destinations
+    IDestination queueDestination = SessionUtil.GetDestination(_session, Queue);
+    IDestination topicDestination = SessionUtil.GetDestination(_session, Topic);
+
+    // We can create a Message Consumer and a Producer.
+    IMessageProducer _producer = _session.CreateProducer(topicDestination);
+    IMessageConsumer _consumer = _session.CreateConsumer(queueDestination);;
+```   
+
+## Consume a message
+```cs
+    while (true)
+    {
+        // Wait for a text message
+        var request = _consumer.Receive() as ITextMessage;
+        var message = request?.Text;
+        // ... do something with the message
+    }
+```
+
+## Produce a message
+```cs
+    // Create a response message
+    var response = _session.CreateTextMessage();
+    response.Text = "Some message to be sent";
+    _producer.Send(response);
 ```
